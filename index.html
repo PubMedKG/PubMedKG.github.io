@@ -6,6 +6,9 @@
     <title>PubMed Knowledge Graph (PKG) - Biomedical Knowledge Graph Dataset</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./field-lookup.css">
+    <script defer src="./pkg25s4-schema.js"></script>
+    <script defer src="./field-lookup.js"></script>
     
     <style>
         /* ================= 核心变量定义 ================= */
@@ -386,6 +389,37 @@
                 <h3><i class="fas fa-star"></i> Table C Series</h3>
                 <p>Represents the core data of PKG, centered around Papers, Patents, and Clinical Trials entities.</p>
             </div>
+        </div>
+        <div id="field-lookup" role="region" aria-labelledby="lookup-title">
+            <div class="lookup-heading">
+                <h3 id="lookup-title">Field lookup</h3>
+                <span id="schema-size">PKG25S4</span>
+            </div>
+            <p id="lookup-help">Select a table to see its full structure, or search by field name across all tables.</p>
+            <div id="lookup-controls" hidden>
+                <div class="lookup-inputs">
+                    <label>Browse by table
+                        <select id="schema-table" aria-controls="lookup-results">
+                            <option value="">Select a table</option>
+                        </select>
+                    </label>
+                    <label>Search all fields
+                        <input type="search" id="schema-query" placeholder="Enter a field name or part of it" autocomplete="off"
+                               spellcheck="false" aria-controls="lookup-results" aria-describedby="lookup-help">
+                    </label>
+                    <button type="button" id="lookup-reset">Reset</button>
+                </div>
+                <div class="lookup-examples">
+                    Try
+                    <button type="button">PMID</button>
+                    <button type="button">AID</button>
+                    <button type="button">NctId</button>
+                    <button type="button">PatentId</button>
+                    <label><input id="lookup-exact" type="checkbox"> Exact match only</label>
+                </div>
+            </div>
+            <p id="lookup-status" role="status">If the lookup is unavailable, open the <a href="./PKG25S4_Dataset_Description.pdf">Dataset Description PDF</a>.</p>
+            <div id="lookup-results"></div>
         </div>
     </section>
 
