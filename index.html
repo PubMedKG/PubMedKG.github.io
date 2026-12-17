@@ -195,7 +195,8 @@
             color: #444; overflow-x: auto; border-radius: 0 4px 4px 0;
         }
         #issues { padding: 3rem 1.25rem 0; scroll-margin-top: 5rem; }
-        #issues h2 { margin-bottom: 2rem; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+        #issues h2 { margin-bottom: 1rem; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+        #issues > p { text-align: center; font-weight: 700; margin-bottom: 2rem; }
         #issues article { max-width: 800px; margin: 0 auto; border-left: 4px solid #d39e00; padding-left: 1.25rem; }
         #issues h3 { color: var(--primary-color); }
         #issues p { margin-top: 0.75rem; }
@@ -405,11 +406,11 @@
 
     <section id="issues">
         <h2>Issues in Progress</h2>
+        <p>We will fix all issues listed below in the next PKG release.</p>
         <article>
             <h3>PKG25S4: Missing author IDs in C02</h3>
             <p>In a small number of cases, our mapping process failed to match author names containing hyphens, accented letters, or other special characters. As a result, some rows in <code>C02_Link_Papers_Authors</code> show <code>AID = 0</code> even when the source data contains an author ID.</p>
             <p><strong>Workaround:</strong> You can use the original PubMed Computed Authors records in <code>B10_ComputedAuthors</code> directly. Check the paper and author details before assigning an ID.</p>
-            <p>We will fix this mapping issue in the next PKG release.</p>
         </article>
     </section>
 
